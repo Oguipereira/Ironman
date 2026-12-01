@@ -31,7 +31,8 @@ export function classifySport(rawType: string | null | undefined): Sport {
   if (t.includes("swim")) return "natacao";
   if (t.includes("run")) return "corrida";
   if (t.includes("ride") || t.includes("cycl") || t.includes("bik") || t.includes("velomobile") || t.includes("handcycle")) return "bike";
-  if (t.includes("strength") || t.includes("weight") || t.includes("crossfit") || t.includes("hiit")) return "forca";
+  // indoor_cardio é como o Garmin registra treinos de Hyrox/funcional
+  if (t.includes("strength") || t.includes("weight") || t.includes("crossfit") || t.includes("hiit") || t === "indoor_cardio") return "forca";
   return "outro";
 }
 

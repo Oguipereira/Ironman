@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { IconCalendar, IconChart, IconHome, IconLink } from "./icons";
+import { IconCalendar, IconChart, IconHome, IconLink, IconMoon } from "./icons";
 
 const items = [
   { href: "/", label: "Hoje", Icon: IconHome },
   { href: "/semana", label: "Semana", Icon: IconChart },
+  { href: "/descanso", label: "Descanso", Icon: IconMoon },
   { href: "/plano", label: "Plano", Icon: IconCalendar },
   { href: "/conexoes", label: "Conexões", Icon: IconLink },
 ];

@@ -176,6 +176,47 @@ async function fetchGarmin(i: Integration, since: Date): Promise<ActivityRow[]> 
   return rows;
 }
 
+// ---------- descanso (sono, estresse, body battery, HRV) ----------
+// Guarda a resposta bruta de cada endpoint por janela de 7 dias; a função SQL
+// private.refresh_wellness() interpreta e preenche public.wellness_days.
+const WELLNESS: { kind: string; path: (s: string, e: string) => string }[] = [
+  { kind: "sleep", path: (s, e) => `/sleep-service/sleep/dailySleepSummariesByDate?startDate=${s}&endDate=${e}` },
+  { kind: "stress", path: (s, e) => `/usersummary-service/stats/stress/daily/${s}/${e}` },
+  { kind: "body_battery", path: (s, e) => `/wellness-service/wellness/bodyBattery/reports/daily?startDate=${s}&endDate=${e}` },
+  { kind: "hrv", path: (s, e) => `/hrv-service/hrv/daily/${s}/${e}` },
+  { kind: "daily", path: (s, e) => `/usersummary-service/v2/dailysummaries?startDate=${s}&endDate=${e}` },
+];
+
+async function syncWellness(i: Integration, since: Date): Promise<number> {
+  let token = await garminToken(i);
+  let saved = 0;
+  const today = new Date(Date.now() - 3 * 3600_000); // dia corrente em Brasília
+  for (let start = new Date(since); start <= today; start = new Date(start.getTime() + 7 * 86400_000)) {
+    const end = new Date(Math.min(start.getTime() + 6 * 86400_000, today.getTime()));
+    const s = isoDate(start);
+    const e = isoDate(end);
+    for (const w of WELLNESS) {
+      let body: unknown;
+      try {
+        let res = await fetch(`${GARMIN}${w.path(s, e)}`, { headers: { Authorization: `Bearer ${token}`, Accept: "application/json" } });
+        if (res.status === 401) {
+          token = await garminToken(i, true);
+          res = await fetch(`${GARMIN}${w.path(s, e)}`, { headers: { Authorization: `Bearer ${token}`, Accept: "application/json" } });
+        }
+        body = res.ok ? await res.json() : { error: res.status, text: (await res.text()).slice(0, 300) };
+      } catch (err) {
+        body = { error: String(err) };
+      }
+      await sql`insert into private.garmin_raw(kind, start_date, end_date, body)
+                values (${w.kind}, ${s}, ${e}, ${sql.json(body as never)})
+                on conflict (kind, start_date, end_date) do update set body = excluded.body, fetched_at = now()`;
+      saved++;
+    }
+  }
+  await sql`select private.refresh_wellness()`;
+  return saved;
+}
+
 // ---------- sincronização ----------
 async function upsert(rows: ActivityRow[]): Promise<number> {
   if (rows.length === 0) return 0;
@@ -211,10 +252,19 @@ async function syncProvider(provider: "strava" | "garmin", days?: number) {
   try {
     const rows = provider === "strava" ? await fetchStrava(i, since) : await fetchGarmin(i, since);
     const inserted = await upsert(rows);
+    let wellness = "";
+    if (provider === "garmin") {
+      try {
+        const n = await syncWellness(i, since);
+        wellness = ` · descanso: ${n} consultas`;
+      } catch (e) {
+        wellness = ` · descanso falhou: ${e instanceof Error ? e.message : e}`;
+      }
+    }
     await saveIntegration(provider, { last_sync_at: new Date(), last_error: null });
     await sql`update public.sync_runs set finished_at = now(), status = 'ok', inserted = ${inserted},
-              message = ${`${rows.length} atividades lidas`} where id = ${run.id}`;
-    return { provider, read: rows.length, inserted };
+              message = ${`${rows.length} atividades lidas${wellness}`} where id = ${run.id}`;
+    return { provider, read: rows.length, inserted, wellness };
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     await saveIntegration(provider, { last_error: msg });

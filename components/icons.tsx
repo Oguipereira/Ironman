@@ -63,3 +63,18 @@ export function SportIcon({ sport, ...p }: { sport: string | null } & SVGProps<S
     default: return <IconRest {...p} />;
   }
 }
+export const IconMoon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /><path d="M16 4.5v3M14.5 6h3" /></svg>
+);
+export const IconHeart = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z" /><path d="M7 12h2.5l1.5-2.5 2 4 1.5-1.5H17" /></svg>
+);
+export const IconBolt = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><rect x="3" y="7" width="16" height="10" rx="2.5" /><path d="M21 10.5v3M11.5 9 9 12.5h3.5L10 15" /></svg>
+);
+export const IconSteps = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><path d="M8 3c1.7 0 2.5 1.8 2.5 4S9.7 11 8 11s-2.5-1.8-2.5-4S6.3 3 8 3zM6 13.5h4l-.5 3a2 2 0 0 1-3 0zM16 8c1.7 0 2.5 1.8 2.5 4s-.8 4-2.5 4-2.5-1.8-2.5-4 .8-4 2.5-4zM14 18.5h4l-.5 2a2 2 0 0 1-3 0z" /></svg>
+);
+export const IconBrain = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><path d="M9 4.5a2.5 2.5 0 0 0-2.5 2.5A2.5 2.5 0 0 0 4.5 9.5c0 .9.5 1.7 1.2 2.2A2.8 2.8 0 0 0 7.5 16a2.5 2.5 0 0 0 4.5 1.5V6A2 2 0 0 0 9 4.5zM15 4.5A2.5 2.5 0 0 1 17.5 7a2.5 2.5 0 0 1 2 2.5c0 .9-.5 1.7-1.2 2.2a2.8 2.8 0 0 1-1.8 4.3A2.5 2.5 0 0 1 12 17.5V6a2 2 0 0 1 3-1.5z" /></svg>
+);
