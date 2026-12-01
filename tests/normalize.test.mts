@@ -2,8 +2,8 @@ import { fromStrava, fromGarmin, classifySport, garminList, jwtExp } from "../su
 import assert from "node:assert";
 const s = fromStrava({ id: 123, name: "Treino", sport_type: "Run", start_date: "2026-12-08T09:05:00Z", start_date_local: "2026-12-08T06:05:00Z", elapsed_time: 3300, moving_time: 3200, distance: 8000.5, average_heartrate: 148.2, max_heartrate: 170, total_elevation_gain: 40 });
 assert.equal(s.sport, "corrida"); assert.equal(s.local_date, "2026-12-08"); assert.equal(s.duration_s, 3300); assert.equal(s.start_time, "2026-12-08T09:05:00.000Z");
-const g = fromGarmin({ activityId: 999, activityName: "Natação", activityType: { typeKey: "lap_swimming" }, startTimeLocal: "2026-12-07 21:30:00", startTimeGMT: "2026-12-08 00:30:00", duration: 2412.7, distance: 1500, averageHR: 130 });
-assert.equal(g.sport, "natacao"); assert.equal(g.local_date, "2026-12-07"); assert.equal(g.start_time, "2026-12-08T00:30:00.000Z"); assert.equal(g.duration_s, 2413);
+const g = fromGarmin({ activityId: 999, activityName: "Natação", activityType: { typeKey: "lap_swimming" }, startTimeLocal: "2026-12-07 21:30:00", startTimeGMT: "2026-12-08 00:30:00", duration: 2412.7, movingDuration: 1755.2980041503906, distance: 1500, averageHR: 130 });
+assert.equal(g.sport, "natacao"); assert.equal(g.local_date, "2026-12-07"); assert.equal(g.start_time, "2026-12-08T00:30:00.000Z"); assert.equal(g.duration_s, 2413); assert.equal(g.moving_s, 1755);
 for (const [k, v] of [["VirtualRide","bike"],["road_biking","bike"],["indoor_cycling","bike"],["treadmill_running","corrida"],["open_water_swimming","natacao"],["strength_training","forca"],["WeightTraining","forca"],["triathlon","multi"],["Yoga","outro"],[null,"outro"]]) assert.equal(classifySport(k as any), v, String(k));
 assert.equal(garminList({ activityList: [1,2] }).length, 2); assert.equal(garminList([1]).length, 1);
 const tok = "x." + Buffer.from(JSON.stringify({ exp: 1800000000 })).toString("base64url") + ".y";

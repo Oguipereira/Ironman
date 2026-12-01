@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Rumo ao 70.3",
-  description: "Plano de treino do IRONMAN 70.3 Rio com Strava e Garmin",
+  description: "Plano de treino do IRONMAN 70.3 Rio com Garmin",
   icons: { icon: "/icon.svg" },
 };
 

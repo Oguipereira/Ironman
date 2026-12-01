@@ -96,7 +96,7 @@ export default async function Home() {
       </div>
       {recent.length === 0 ? (
         <div className="glass empty">
-          Nenhum treino importado ainda. <Link href="/conexoes" style={{ color: "var(--lime)", fontWeight: 700 }}>Conecte o Garmin e o Strava</Link>.
+          Nenhum treino importado ainda. <Link href="/conexoes" style={{ color: "var(--lime)", fontWeight: 700 }}>Conecte o Garmin</Link>.
         </div>
       ) : (
         recent.map((w) => <WorkoutItem key={w.id} w={w} />)

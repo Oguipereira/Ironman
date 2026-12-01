@@ -54,7 +54,7 @@ export default function LoginPage() {
     <main className="login">
       <div className="brand">Rumo ao 70.3</div>
       <h1>Transforme treino em linha de chegada</h1>
-      <p className="lead">Seu plano dia a dia, com o que você fez no Garmin e no Strava aparecendo sozinho.</p>
+      <p className="lead">Seu plano dia a dia, com o que você fez no Garmin aparecendo sozinho.</p>
       <div className="count">
         <div className="glass">
           <b>{Math.max(days, 0)}</b>

@@ -3,9 +3,8 @@ import Connections from "./Connections";
 
 export const dynamic = "force-dynamic";
 
-export default async function ConexoesPage({ searchParams }: { searchParams: Promise<{ strava?: string }> }) {
+export default async function ConexoesPage() {
   const { sb } = await ownerClient();
-  const sp = await searchParams;
-  const { data } = await sb.from("sync_runs").select("*").order("started_at", { ascending: false }).limit(6);
-  return <Connections stravaResult={sp.strava ?? null} runs={data ?? []} />;
+  const { data } = await sb.from("sync_runs").select("*").eq("provider", "garmin").order("started_at", { ascending: false }).limit(6);
+  return <Connections runs={data ?? []} />;
 }

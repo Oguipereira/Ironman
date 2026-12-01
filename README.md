@@ -1,6 +1,8 @@
 # Rumo ao 70.3
 
-App pessoal de treino para o IRONMAN 70.3 Rio (8/ago/2027). Mostra o plano dia a dia e compara com o que foi feito, puxando as atividades do **Garmin** e do **Strava** sozinho, de hora em hora.
+App pessoal de treino para o IRONMAN 70.3 Rio (8/ago/2027). Mostra o plano dia a dia e compara com o que foi feito, puxando as atividades do **Garmin** sozinho, de hora em hora.
+
+> O Strava ficou de fora: a API dele passou a exigir assinatura. O código continua na Edge Function, desligado, caso volte a valer a pena.
 
 ## Como funciona
 
@@ -33,11 +35,7 @@ Strava API (OAuth) ───┘        ▲
 4. **Conectar o Garmin:**
    - Gere uma chave nova em <https://connect.garmin.com/app/settings/personalApiToken>. Ela aparece uma vez só, então escolha validade de 1 ano.
    - Cole a chave em *Conexões*.
-5. **Conectar o Strava:**
-   - Em <https://www.strava.com/settings/api>, copie o **Client ID** e o **Client Secret**.
-   - Coloque `bpsfeayoyhspxjrnatcc.supabase.co` em **Authorization Callback Domain**.
-   - Em *Conexões*, salve os dois valores e toque em *Autorizar no Strava*.
-6. Toque em sincronizar. A primeira busca traz os últimos 60 dias.
+5. Toque em sincronizar. A primeira busca traz os últimos 60 dias.
 
 ## Desenvolvimento
 

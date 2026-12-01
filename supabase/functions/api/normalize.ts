@@ -35,6 +35,11 @@ export function classifySport(rawType: string | null | undefined): Sport {
   return "outro";
 }
 
+function int(v: unknown): number | null {
+  const n = num(v);
+  return n === null ? null : Math.round(n);
+}
+
 function num(v: unknown): number | null {
   const n = typeof v === "string" ? Number(v) : v;
   return typeof n === "number" && Number.isFinite(n) ? n : null;
@@ -53,7 +58,7 @@ export function fromStrava(a: Json): ActivityRow {
     // start_date_local vem com "Z" mas já está no horário local do atleta
     local_date: String(a.start_date_local ?? a.start_date).slice(0, 10),
     duration_s: Math.round(num(a.elapsed_time) ?? num(a.moving_time) ?? 0),
-    moving_s: num(a.moving_time),
+    moving_s: int(a.moving_time),
     distance_m: num(a.distance),
     avg_hr: num(a.average_heartrate),
     max_hr: num(a.max_heartrate),
@@ -82,7 +87,7 @@ export function fromGarmin(a: Json): ActivityRow {
     start_time: startUtc,
     local_date: a.startTimeLocal ? String(a.startTimeLocal).slice(0, 10) : startUtc.slice(0, 10),
     duration_s: Math.round(num(a.duration) ?? num(a.elapsedDuration) ?? num(a.movingDuration) ?? 0),
-    moving_s: num(a.movingDuration),
+    moving_s: int(a.movingDuration),
     distance_m: num(a.distance),
     avg_hr: num(a.averageHR),
     max_hr: num(a.maxHR),
